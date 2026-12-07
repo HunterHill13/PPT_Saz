@@ -1,112 +1,114 @@
-# 🚀 PPT_Saz (v8.0) — اسکیل هوشمند و نیتیو تولید پاورپوینت با هوش مصنوعی
+<p align="center"><b>English</b> | <a href="README.fa.md">فارسی (Persian)</a></p>
+
+# 🚀 PPT_Saz (v8.0) — AI Presentation Director & Native PowerPoint Studio
 
 <p align="center">
-  <b>تولید خودکار ارائه‌های حرفه‌ای، آکادمیک و ۱۰۰٪ قابل ویرایش در مایکروسافت پاورپوینت (.pptx)</b><br>
-  ممیزی کامل تمپلیت‌های Slidesgo، چرخش غیرتکراری آیکون‌ها، تایپوگرافی بسته‌بندی‌شده «یکان‌بخ» (Yekan Bakh)، ایزوله‌سازی قطعی BiDi/فرمول‌ها، انیمیشن‌های آبشاری RTL، کنترل کیفیت بصری PDF/PNG و کتابچه راهنمای چندنفره سخنران
+  <b>Automated generation of academic, clinical, and professional 100% editable PowerPoint (.pptx) presentations</b><br>
+  Full Slidesgo template auditing, non-repeating icon-bank rotation, bundled <b>Yekan Bakh</b> typography, deterministic BiDi & formula isolation, geometry-based RTL cascading animations, visual QA export, and multi-presenter speaker handbooks
 </p>
 
 ---
 
-## 🌟 ویژگی‌های کلیدی نسخه ۸.۰ (v8.0)
+## 🌟 Key Features in v8.0
 
-1. **ممیزی خودکار و کامل تمپلیت (`template_auditor.py`):**
-   - هر فایل `.pptx` ورودی (مانند تمپلیت‌های Slidesgo) را به صورت کامل اسکن کرده و `template_audit.json` می‌سازد.
-   - کهن‌الگوهای اسلایدها (`cover`, `divider`, `big_stat`, `two_col`, `three_col`, `four_col`, `timeline`, `table`, `photo_frame`, `content`, `closing`, `icon_bank`) و مختصات مکانی دقیق اسلات‌ها را استخراج می‌کند.
-   - **بانک کامل آیکون‌ها:** تمام آیکون‌های وکتوری اسلایدهای انتهایی تمپلیت را استخراج کرده و با چرخش غیرتکراری (`auto_rotate_icons`) در اسلایدهای محتوایی جایگذاری می‌کند.
-2. **تایپوگرافی پیش‌فرض `Yekan Bakh` (بسته‌بندی‌شده در مخزن):**
-   - تمام فایل‌های `YekanBakh-*.ttf` درون مسیر `assets/fonts/` قرار دارند تا نمودارها و کتابچه راهنما روی هر سیستمی بدون وابستگی خارجی رندر شوند و در XML پاورپوینت نیز تگ‌های `<a:latin>`, `<a:cs>`, `<a:ea>` تنظیم گردند.
-3. **ایزوله‌سازی قطعی BiDi و فرمول‌های علمی/آماری:**
-   - جداسازی خودکار عبارات انگلیسی، اعداد، توان‌های یونی‌کد (`²³`)، حروف یونانی (`αβ`) و عملگرهای ریاضی (`±≤≥×|`) درون متن فارسی با ایزوله‌سازهای `\u2066...\u2069` و `lang="en-US"`.
-   - تشخیص خودکار خطوط تماماً فرمولی/آماری (مانند `r = 0.52 | R² = 0.61 | 2.4×`) و تنظیم `rtl="0"` در سطح پاراگراف برای جلوگیری از معکوس شدن معادلات.
-4. **رندر نمودارهای شفاف ۳۰۰ DPI (`diagram_renderer.py`):**
-   - تبدیل نمودارهای HTML/CSS/SVG پیچیده (فلوچارت‌ها، ساختارهای سلسله‌مراتبی و...) به تصاویر PNG شفاف با مقیاس `2.5x` و فونت `Yekan Bakh` از طریق Playwright.
-5. **استیجینگ نیتیو، تصاویر متناسب با فریم و انیمیشن‌های RTL (`native_template_stager.py`):**
-   - تکثیر مستقیم اسلایدهای تمپلیت با COM (`Duplicate()` / `MoveTo()`) بدون پوشاندن گرافیک‌های اصیل تمپلیت با باکس‌های کدر.
-   - برش مرکزگرای تصاویر (`crop_to_aspect`) متناسب با فریم‌های عکس تمپلیت (فقط در اسلایدهای نیازمند تصویر).
-   - جداول راست‌چین (`<a:tblPr rtl="1">`) با هدر سرمه‌ای، ستون شاخص متمایز و ردیف‌های زبرا.
-   - انیمیشن‌های ورودی آبشاری از **راست به چپ (RTL)** بر اساس مختصات هندسی (`Zoom` برای آیکون‌ها، `Wipe` برای خطوط جداکننده و `Fade` برای متن‌ها) + خروجی خودکار `qa_deck.pdf` و `slide_XX.png` برای کنترل کیفیت بصری پیش از تحویل.
-6. **کتابچه راهنمای جامع سخنران چندنفره (`speaker_guide_generator.py`):**
-   - تولید هم‌زمان **HTML تعاملی** (با نوار فیلتر ارائه‌دهندگان) و **PDF چاپی A4**.
-   - تفکیک اعضای ارائه‌دهنده (به ترتیب اجرا) و اعضای غیرارائه‌دهنده، زمان‌بندی دقیق اسلایدها، نشان «اختیاری در صورت کمبود وقت»، خلاصه محتوای اسلاید، متن گفتاری واژه‌به‌واژه، سرنخ تحویل نوبت (`Handoff Cue`) و بانک پرسش‌وپاسخ هر فصل.
-7. **کشف خودکار تمپلیت‌های رایگان Slidesgo (`slidesgo_crawler.py`):**
-   - در صورت نداشتن تمپلیت، ۵ تمپلیت رایگان مرتبط از Slidesgo را پیشنهاد می‌دهد.
+1. **Full Template Auditing (`scripts/template_auditor.py`):**
+   - Inspects every slide of any user-provided `.pptx` template (such as Slidesgo decks) and generates `template_audit.json`.
+   - Classifies slide archetypes (`cover`, `divider`, `big_stat`, `two_col`, `three_col`, `four_col`, `timeline`, `table`, `photo_frame`, `content`, `closing`, `icon_bank`) and records exact spatial coordinates.
+   - **Icon Bank Extraction:** Catalogs all vector icons from the template's icon/resource slides so `native_template_stager.py` can rotate through them without repetition (`auto_rotate_icons`).
+2. **Bundled `Yekan Bakh` Typography (`assets/fonts/`):**
+   - Bundles all 8 `YekanBakh-*.ttf` weights directly inside the repository so Playwright diagrams and speaker handbooks render identically across any machine, while PowerPoint XML explicitly sets `<a:latin>`, `<a:cs>`, and `<a:ea>`.
+3. **Deterministic BiDi & Formula Isolation:**
+   - Automatically isolates English terms, numbers, Unicode superscripts (`²³`), Greek letters (`αβ`), and math operators (`±≤≥×|`) inside RTL prose using Unicode directional isolates (`\u2066...\u2069`) and `lang="en-US"`.
+   - Detects pure formula/metric lines (e.g., `r = 0.52 | R² = 0.61 | 2.4×`) and switches paragraph direction to `rtl="0"` so equations never scramble.
+4. **High-DPI Transparent Diagram Rendering (`scripts/diagram_renderer.py`):**
+   - Renders complex HTML/CSS/SVG diagrams (flowcharts, hierarchies, clinical schemas) to `2.5x` (~300 DPI) transparent PNGs with bundled `Yekan Bakh` `@font-face`.
+5. **Native Staging, Aspect-Safe Photos & RTL Animations (`scripts/native_template_stager.py`):**
+   - Duplicates template slides natively via PowerPoint COM (`Duplicate()` / `MoveTo()`) while preserving original vector artwork without flat boxy overlays.
+   - Center-crops photos (`crop_to_aspect`) to match template photo frames (only on slides where photography adds value).
+   - Generates RTL tables (`<a:tblPr rtl="1">`) with solid dark-teal headers, highlighted rightmost index columns, and zebra striping.
+   - Applies geometry-based RTL cascading entrance animations (`Zoom` for icons, `Wipe` for dividers, `Fade` for text) and exports `qa_deck.pdf` + per-slide `slide_XX.png` for mandatory Visual QA before delivery.
+6. **Multi-Presenter Speaker Handbook (`scripts/speaker_guide_generator.py`):**
+   - Outputs both an interactive **HTML** guide (with presenter filter bar) and a print-ready **A4 PDF**.
+   - Supports 1..N presenters (in speaking order) + non-presenting group member credits, slide timing ranges, *"optional if short on time"* badges, on-slide summaries, word-for-word scripts, handoff cues, and per-chapter Q&A.
+7. **Slidesgo Free Template Discovery (`scripts/slidesgo_crawler.py`):**
+   - Searches Slidesgo for free templates matching the presentation topic when no template is supplied.
 
 ---
 
-## 🏗️ معماری پایپ‌لاین (v8.0 Pipeline)
+## 🏗️ Pipeline Architecture
 
 ```text
-دریافت ورودی پروژه (موضوع، سطح علمی مخاطب، زمان، فصل‌ها، اعضا/ارائه‌دهندگان، محدودیت تصاویر)
+Upfront Intake (Topic, Audience Level, Duration, Chapters, Presenters/Group Members, Image Constraints)
        │
        ▼
-1. ممیزی کامل تمپلیت (scripts/template_auditor.py) ──► template_audit.json + icon_bank
+1. Template Audit (scripts/template_auditor.py) ──► template_audit.json + icon_bank
        │
        ▼
-2. رندر نمودارهای پیچیده (scripts/diagram_renderer.py) ──► Transparent 2.5x PNGs (Yekan Bakh)
+2. Diagram Rendering (scripts/diagram_renderer.py) ──► Transparent 2.5x PNGs (Yekan Bakh)
        │
        ▼
-3. استیجینگ نیتیو و انیمیشن RTL (scripts/native_template_stager.py)
-   ├── Phase A: تکثیر نیتیو اسلایدهای تمپلیت via COM
-   ├── Phase B: جایگذاری فضایی متون، آیکون‌های غیرتکراری، جداول RTL، تصاویر crop‌شده و ایزوله‌سازی BiDi
-   └── Phase C: انیمیشن‌های آبشاری RTL + خروجی QA (qa_deck.pdf + slide_XX.png)
+3. Native Staging & RTL Animations (scripts/native_template_stager.py)
+   ├── Phase A: Native template slide duplication via COM
+   ├── Phase B: Spatial population, icon rotation, RTL tables, cropped photos & BiDi isolation
+   └── Phase C: Geometry-based RTL animations + QA export (qa_deck.pdf + slide_XX.png)
        │
        ▼
-4. گیت کنترل کیفیت بصری (Visual QA Gate) ──► بررسی PDF/PNG و رفع سرریز یا هم‌پوشانی
+4. Mandatory Visual QA Gate ──► Inspect PDF/PNGs and fix any overflow or overlap
        │
        ▼
-5. تولید کتابچه راهنمای سخنران (scripts/speaker_guide_generator.py) ──► HTML + A4 PDF
+5. Speaker Handbook Generation (scripts/speaker_guide_generator.py) ──► Interactive HTML + A4 PDF
 ```
 
 ---
 
-## 📁 ساختار پوشه‌ها
+## 📁 Repository Structure
 
 ```text
 PPT_Saz/
-├── SKILL.md                          # دستورالعمل و قوانین ۱۰‌گانه اسکیل برای ایجنت‌های هوش مصنوعی
-├── README.md                         # مستندات پروژه
-├── requirements.txt                  # وابستگی‌های پایتون
+├── README.md                         # English documentation
+├── README.fa.md                      # Persian documentation (مستندات فارسی)
+├── SKILL.md                          # AI Agent Skill instructions & 10 quality rules
+├── requirements.txt                  # Python dependencies
 ├── assets/
-│   └── fonts/                        # فایل‌های فونت YekanBakh-*.ttf
-├── scripts/
-│   ├── template_auditor.py           # ممیزی تمپلیت و استخراج بانک آیکون‌ها
-│   ├── diagram_renderer.py           # رندر نمودارهای HTML به PNG شفاف ۳۰۰ DPI
-│   ├── native_template_stager.py     # موتور ۳فازی ساخت PPTX نیتیو، BiDi، انیمیشن RTL و QA
-│   ├── speaker_guide_generator.py    # تولید کتابچه راهنمای سخنران (HTML + PDF)
-│   ├── slidesgo_crawler.py           # جستجو و پیشنهاد تمپلیت‌های رایگان Slidesgo
-│   └── language_tags.py              # تشخیص زبان و جهت (BCP-47 / RTL)
+│   └── fonts/                        # Bundled YekanBakh-*.ttf font files
+└── scripts/
+    ├── template_auditor.py           # Template archetype & icon-bank auditor
+    ├── diagram_renderer.py           # Playwright HTML-to-PNG diagram renderer
+    ├── native_template_stager.py     # 3-phase native PPTX stager, BiDi fixer, COM animator & QA
+    ├── speaker_guide_generator.py    # Multi-presenter HTML + PDF speaker handbook generator
+    ├── slidesgo_crawler.py           # Free Slidesgo template discovery
+    └── language_tags.py              # BCP-47 & RTL language helpers
 ```
 
 ---
 
-## 📦 نصب و راه‌اندازی (Quick Start)
+## 📦 Installation (Quick Start)
 
 ```powershell
 git clone https://github.com/HunterHill13/PPT_Saz.git
 cd PPT_Saz
 
-# نصب وابستگی‌ها (با pip یا uv)
 pip install -r requirements.txt
 pip install python-pptx pillow playwright pywin32
 playwright install chromium
 ```
 
-> **نکته:** برای تکثیر نیتیو اسلایدها، انیمیشن‌های COM و خروجی QA به فرمت PDF/PNG، نصب **Microsoft PowerPoint** روی ویندوز (به همراه `pywin32`) مورد نیاز است.
+> **Note:** Native slide duplication, COM animations, and PDF/PNG QA export require **Microsoft PowerPoint** on Windows with `pywin32`.
 
 ---
 
-## 💻 نحوه استفاده (Usage)
+## 💻 Usage
 
-### ۱. اجرا از طریق خط فرمان:
+### 1. Command Line Pipeline
 
 ```powershell
-# ۱. ممیزی کامل تمپلیت ورودی
+# 1. Audit your .pptx template
 uv run --with python-pptx python scripts/template_auditor.py "template.pptx" -o template_audit.json
 
-# ۲. رندر نمودارهای HTML (در صورت وجود فایل مشخصات نمودارها)
+# 2. Render complex HTML diagrams (if needed)
 uv run --with playwright python scripts/diagram_renderer.py diagrams_spec.json
 
-# ۳. ساخت کامل پاورپوینت نیتیو + انیمیشن‌های RTL + خروجی QA
+# 3. Build native PPTX + RTL animations + QA PDF/PNGs
 uv run --with python-pptx --with pywin32 --with pillow python scripts/native_template_stager.py `
   --spec deck_spec.json `
   --template "template.pptx" `
@@ -115,19 +117,19 @@ uv run --with python-pptx --with pywin32 --with pillow python scripts/native_tem
   --qa-pdf qa_deck.pdf `
   --qa-png-dir qa_slides
 
-# ۴. تولید کتابچه راهنمای سخنران (HTML + PDF)
+# 4. Generate Speaker Handbook (HTML + A4 PDF)
 uv run --with playwright python scripts/speaker_guide_generator.py `
   --spec deck_spec.json `
-  --html "کتابچه_راهنمای_سخنران.html" `
-  --pdf "کتابچه_راهنمای_سخنران.pdf"
+  --html "speaker_handbook.html" `
+  --pdf "speaker_handbook.pdf"
 ```
 
-### ۲. استفاده به عنوان اسکیل در Antigravity / Claude:
-این مخزن را در مسیر اسکیل‌های خود (مثلاً `~/.gemini/config/skills/ppt-saz/`) قرار دهید و در چت بنویسید:
-> «با اسکیل `ppt-saz` و این تمپلیت `.pptx`، یک ارائه ۶۰ دقیقه‌ای در ۵ فصل با فونت یکان‌بخ و کتابچه راهنمای سخنران بساز.»
+### 2. AI Skill Usage (Antigravity / Claude)
+Place this repository in your skills directory (e.g. `~/.gemini/config/skills/ppt-saz/`) and prompt the agent:
+> *"Using `ppt-saz` and this `.pptx` template, build a 60-minute presentation split into 5 chapters with Yekan Bakh typography and a speaker handbook."*
 
 ---
 
-## 📄 لایسنس و قدردانی
+## 📄 License
 
-این پروژه تحت لایسنس **MIT** منتشر شده است.
+This project is released under the **MIT License**.

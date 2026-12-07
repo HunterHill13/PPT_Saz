@@ -74,10 +74,7 @@ PPT_Saz/
 │   ├── native_template_stager.py     # موتور ۳فازی ساخت PPTX نیتیو، BiDi، انیمیشن RTL و QA
 │   ├── speaker_guide_generator.py    # تولید کتابچه راهنمای سخنران (HTML + PDF)
 │   ├── slidesgo_crawler.py           # جستجو و پیشنهاد تمپلیت‌های رایگان Slidesgo
-│   ├── language_tags.py              # تشخیص زبان و جهت (BCP-47 / RTL)
-│   └── ...                           # ماژول‌های کمکی OOXML/SVG/Validation
-├── presets/                          # پریست‌های تم و انیمیشن
-└── templates/                        # الگوهای استایل و نمودار
+│   └── language_tags.py              # تشخیص زبان و جهت (BCP-47 / RTL)
 ```
 
 ---
